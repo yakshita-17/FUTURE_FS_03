@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spice & Stone – Authentic South Indian Restaurant | Tirupati</title>
+<meta name="description" content="Spice & Stone serves authentic South Indian cuisine in Tirupati. Dosas, curries, biryanis, and filter coffee in an elegant setting. Book a table today.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --spice: #C0392B;
+    --spice-dark: #922B21;
+    --spice-light: #F5CBA7;
+    --gold: #D4AC0D;
+    --gold-light: #F9E79F;
+    --stone: #1C1917;
+    --stone-mid: #44403C;
+    --stone-light: #78716C;
+    --cream: #FDFAF6;
+    --cream-dark: #F5F0E8;
+    --white: #ffffff;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Jost', sans-serif;
+    --nav-h: 72px;
+    --section-pad: 100px 0;
+    --radius: 4px;
+    --radius-lg: 12px;
+    --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--cream);
+    color: var(--stone);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    height: var(--nav-h);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    background: rgba(28,25,23,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(212,172,13,0.2);
+    transition: background var(--transition);
+  }
+  .nav-logo {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    color: var(--gold);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--white); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    transition: color var(--transition);
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform var(--transition);
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta {
+    padding: 10px 24px;
+    background: var(--spice);
+    color: var(--white) !important;
+    border-radius: var(--radius);
+    font-weight: 600 !important;
+    transition: background var(--transition) !important;
+  }
+  .nav-cta:hover { background: var(--spice-dark) !important; }
+  .nav-cta::after { display: none !important; }
+  .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); transition: var(--transition); }
+
+  /* ── HERO ── */
+  .hero {
+    height: 100vh; min-height: 680px;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background: var(--stone);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 70% at 50% 40%, rgba(192,57,43,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 80% 70%, rgba(212,172,13,0.1) 0%, transparent 50%),
+      linear-gradient(160deg, #1C1917 0%, #2C2420 50%, #1A1510 100%);
+  }
+  /* decorative pattern overlay */
+  .hero-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: 
+      repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(212,172,13,0.03) 40px, rgba(212,172,13,0.03) 80px);
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 760px; padding: 0 5%; }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    padding: 6px 16px;
+    border: 1px solid rgba(212,172,13,0.35);
+    border-radius: 2px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.9s 0.1s ease both;
+  }
+  .hero h1 em { color: var(--spice); font-style: italic; }
+  .hero p {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.8;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+  .btn-primary {
+    display: inline-block;
+    padding: 15px 36px;
+    background: var(--spice);
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: var(--radius);
+    transition: background var(--transition), transform var(--transition);
+  }
+  .btn-primary:hover { background: var(--spice-dark); transform: translateY(-2px); }
+  .btn-outline {
+    display: inline-block;
+    padding: 15px 36px;
+    border: 1px solid rgba(255,255,255,0.35);
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: var(--radius);
+    transition: border-color var(--transition), background var(--transition);
+  }
+  .btn-outline:hover { border-color: var(--gold); background: rgba(212,172,13,0.1); }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 2;
+    animation: fadeIn 1.5s 0.8s ease both;
+  }
+  .hero-scroll span {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(212,172,13,0.5), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: var(--section-pad); }
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--spice);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+    color: var(--stone);
+  }
+  .section-title em { color: var(--spice); font-style: italic; }
+  .section-sub {
+    font-size: 1rem;
+    color: var(--stone-light);
+    max-width: 540px;
+    margin-top: 1rem;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+  .divider {
+    width: 60px; height: 3px;
+    background: var(--gold);
+    margin: 1.5rem 0;
+    border-radius: 2px;
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--stone);
+    padding: 0;
+  }
+  .stats-inner {
+    max-width: 1200px; margin: 0 auto; padding: 0 5%;
+    display: grid; grid-template-columns: repeat(4,1fr);
+  }
+  .stat-item {
+    padding: 2.5rem 1rem;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 2.8rem;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.35rem;
+  }
+  .stat-desc {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── ABOUT ── */
+  .about { background: var(--cream); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; align-items: center;
+  }
+  .about-visual {
+    position: relative;
+    aspect-ratio: 4/5;
+    background: var(--stone);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .about-img-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #2C2420 0%, #1A1510 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-img-placeholder svg { opacity: 0.15; }
+  .about-badge {
+    position: absolute; bottom: 2rem; left: -2rem;
+    background: var(--spice);
+    color: var(--white);
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: 0 20px 40px rgba(192,57,43,0.4);
+  }
+  .about-badge strong {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 2.2rem;
+    line-height: 1;
+  }
+  .about-badge span { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; }
+  .about-tag-line {
+    display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem;
+  }
+  .tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 16px;
+    background: var(--cream-dark);
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--stone-mid);
+  }
+  .tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* ── MENU ── */
+  .menu-section { background: var(--cream-dark); }
+  .menu-header { text-align: center; max-width: 600px; margin: 0 auto 4rem; }
+  .menu-header .divider { margin: 1.5rem auto; }
+  .menu-header .section-sub { margin: 1rem auto 0; }
+  .menu-tabs {
+    display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+  .tab-btn {
+    padding: 10px 24px;
+    background: transparent;
+    border: 1px solid rgba(0,0,0,0.15);
+    border-radius: 100px;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--stone-mid);
+    transition: all var(--transition);
+  }
+  .tab-btn:hover, .tab-btn.active {
+    background: var(--spice);
+    border-color: var(--spice);
+    color: var(--white);
+  }
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .menu-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: transform var(--transition), box-shadow var(--transition);
+    cursor: default;
+  }
+  .menu-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+  .menu-card-img {
+    height: 180px;
+    background: linear-gradient(135deg, #2C2420, #44302A);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .menu-card-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.3));
+  }
+  .food-emoji { font-size: 4rem; position: relative; z-index: 1; }
+  .menu-badge {
+    position: absolute; top: 1rem; right: 1rem; z-index: 2;
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .badge-veg { background: #27AE60; color: #fff; }
+  .badge-spicy { background: var(--spice); color: #fff; }
+  .badge-chef { background: var(--gold); color: var(--stone); }
+  .menu-card-body { padding: 1.25rem 1.5rem 1.5rem; }
+  .menu-card-body h3 {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    margin-bottom: 0.4rem;
+    color: var(--stone);
+  }
+  .menu-card-body p { font-size: 0.85rem; color: var(--stone-light); line-height: 1.6; margin-bottom: 1rem; }
+  .menu-card-footer { display: flex; align-items: center; justify-content: space-between; }
+  .price { font-size: 1.1rem; font-weight: 600; color: var(--spice); }
+  .price span { font-size: 0.75rem; font-weight: 400; color: var(--stone-light); }
+  .order-btn {
+    padding: 8px 18px;
+    background: var(--stone);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background var(--transition);
+    font-family: var(--font-sans);
+  }
+  .order-btn:hover { background: var(--spice); }
+  .menu-cta-wrap { text-align: center; margin-top: 3rem; }
+
+  /* ── GALLERY ROW ── */
+  .gallery { background: var(--stone); padding: 80px 0; }
+  .gallery-track {
+    display: flex; gap: 1rem; padding: 0 5%;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .gallery-track::-webkit-scrollbar { display: none; }
+  .gallery-item {
+    flex: 0 0 260px; height: 340px;
+    border-radius: var(--radius-lg);
+    background: var(--stone-mid);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+    overflow: hidden; position: relative;
+    cursor: pointer; transition: transform var(--transition);
+  }
+  .gallery-item:hover { transform: scale(1.03); }
+  .gallery-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #2C2420, #1A1510);
+  }
+  .gallery-item span { position: relative; z-index: 1; font-size: 3.5rem; }
+  .gallery-label {
+    position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+    padding: 1.5rem 1.25rem 1.25rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+    font-size: 0.85rem; font-weight: 500; color: rgba(255,255,255,0.9);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--cream); }
+  .testimonials-header { text-align: center; max-width: 560px; margin: 0 auto 4rem; }
+  .testimonials-header .divider { margin: 1.5rem auto; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+  .review-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: box-shadow var(--transition);
+  }
+  .review-card:hover { box-shadow: 0 12px 30px rgba(0,0,0,0.08); }
+  .stars { color: var(--gold); font-size: 1rem; letter-spacing: 3px; margin-bottom: 1rem; }
+  .review-text {
+    font-size: 0.95rem; color: var(--stone-mid); line-height: 1.75;
+    font-style: italic; margin-bottom: 1.5rem;
+    font-family: var(--font-serif);
+  }
+  .reviewer { display: flex; align-items: center; gap: 0.75rem; }
+  .reviewer-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--spice-light);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.9rem; color: var(--spice-dark);
+    flex-shrink: 0;
+  }
+  .reviewer-name { font-weight: 600; font-size: 0.9rem; color: var(--stone); }
+  .reviewer-loc { font-size: 0.78rem; color: var(--stone-light); }
+
+  /* ── RESERVATION ── */
+  .reservation { background: var(--stone); padding: var(--section-pad); }
+  .reservation-inner {
+    max-width: 1100px; margin: 0 auto; padding: 0 5%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start;
+  }
+  .reservation-info .section-title { color: var(--white); }
+  .reservation-info .section-label { color: var(--gold); }
+  .reservation-info .section-sub { color: rgba(255,255,255,0.5); }
+  .info-items { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
+  .info-item { display: flex; gap: 1rem; }
+  .info-icon {
+    width: 44px; height: 44px; border-radius: var(--radius);
+    background: rgba(212,172,13,0.12);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; color: var(--gold); font-size: 1.2rem;
+  }
+  .info-title { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 0.25rem; }
+  .info-val { font-size: 0.95rem; color: rgba(255,255,255,0.85); }
+  .reservation-form {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+  }
+  .form-title {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    color: var(--stone);
+    margin-bottom: 1.75rem;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1.25rem; }
+  label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--stone-mid);
+    margin-bottom: 6px;
+  }
+  input, select, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid rgba(0,0,0,0.15);
+    border-radius: var(--radius);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: var(--stone);
+    background: var(--cream);
+    transition: border-color var(--transition), box-shadow var(--transition);
+    outline: none;
+    appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--spice);
+    box-shadow: 0 0 0 3px rgba(192,57,43,0.12);
+  }
+  textarea { min-height: 90px; resize: vertical; }
+  .submit-btn {
+    width: 100%; padding: 15px;
+    background: var(--spice);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background var(--transition);
+    margin-top: 0.5rem;
+  }
+  .submit-btn:hover { background: var(--spice-dark); }
+
+  /* ── MAP ── */
+  .map-section { background: var(--cream-dark); padding: 0; }
+  .map-wrapper { width: 100%; height: 380px; background: #e8e0d8; position: relative; overflow: hidden; }
+  .map-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #E8DDD0, #D5C9B9);
+    position: relative;
+    flex-direction: column; gap: 1rem;
+  }
+  .map-pin {
+    width: 48px; height: 48px; border-radius: 50% 50% 50% 0;
+    background: var(--spice);
+    transform: rotate(-45deg);
+    box-shadow: 0 8px 20px rgba(192,57,43,0.4);
+  }
+  .map-pin::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    width: 18px; height: 18px;
+    background: var(--white);
+    border-radius: 50%;
+  }
+  .map-label {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    color: var(--stone);
+    background: rgba(255,255,255,0.9);
+    padding: 8px 20px;
+    border-radius: var(--radius);
+    border: 1px solid rgba(0,0,0,0.1);
+    margin-top: 0.5rem;
+  }
+  .map-sub { font-size: 0.8rem; color: var(--stone-light); }
+  .google-maps-link {
+    position: absolute; bottom: 1.5rem; right: 1.5rem;
+    padding: 10px 20px;
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,0.15);
+    border-radius: var(--radius);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--stone);
+    transition: background var(--transition);
+  }
+  .google-maps-link:hover { background: var(--stone); color: var(--white); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0E0D0C;
+    padding: 60px 5% 30px;
+    color: rgba(255,255,255,0.45);
+  }
+  .footer-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 4rem; padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    margin-bottom: 2rem;
+  }
+  .footer-brand .nav-logo { font-size: 1.7rem; display: block; margin-bottom: 1rem; }
+  .footer-desc { font-size: 0.87rem; line-height: 1.8; max-width: 300px; }
+  .footer-socials { display: flex; gap: 0.75rem; margin-top: 1.75rem; }
+  .social-btn {
+    width: 38px; height: 38px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; color: rgba(255,255,255,0.45);
+    font-size: 0.85rem; font-weight: 700;
+    transition: all var(--transition);
+  }
+  .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-col h4 {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 1.25rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+  .footer-col a {
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    font-size: 0.87rem;
+    transition: color var(--transition);
+  }
+  .footer-col a:hover { color: var(--gold); }
+  .footer-bottom {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.78rem;
+    flex-wrap: wrap; gap: 0.5rem;
+  }
+  .footer-bottom a { color: rgba(255,255,255,0.3); text-decoration: none; }
+
+  /* ── WHATSAPP FLOAT ── */
+  .whatsapp-float {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: #25D366;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; color: var(--white);
+    box-shadow: 0 8px 24px rgba(37,211,102,0.4);
+    transition: transform var(--transition), box-shadow var(--transition);
+    font-size: 1.6rem;
+  }
+  .whatsapp-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 32px rgba(37,211,102,0.5);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.5; transform: scaleY(0.7); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    :root { --section-pad: 70px 0; }
+    .nav-links { display: none; flex-direction: column; gap: 1.5rem; }
+    .nav-links.open {
+      display: flex;
+      position: fixed; inset: var(--nav-h) 0 0 0;
+      background: rgba(20,16,14,0.98);
+      justify-content: center; align-items: center;
+      z-index: 999;
+    }
+    .nav-links.open a { font-size: 1.1rem; }
+    .hamburger { display: flex; z-index: 1001; }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+    .about-grid, .reservation-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .about-badge { left: 0; }
+    .stats-inner { grid-template-columns: 1fr 1fr; }
+    .stat-item:nth-child(2) { border-right: none; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .menu-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 2.6rem; }
+    .stats-inner { grid-template-columns: 1fr 1fr; }
+    .hero-btns { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Spice <span>&</span> Stone</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#reserve" class="nav-cta">Reserve a Table</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Est. 2018 · Tirupati, Andhra Pradesh</span>
+    <h1>Where <em>Spice</em> Meets Tradition</h1>
+    <p>Authentic South Indian cuisine crafted from heirloom recipes, served in an atmosphere as warm as a grandmother's kitchen.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">Explore Menu</a>
+      <a href="#reserve" class="btn-outline">Book a Table</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <span class="stat-num">12+</span>
+      <span class="stat-desc">Years of Flavour</span>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <span class="stat-num">80+</span>
+      <span class="stat-desc">Menu Items</span>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <span class="stat-num">4.8★</span>
+      <span class="stat-desc">Google Rating</span>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <span class="stat-num">500+</span>
+      <span class="stat-desc">Happy Guests Daily</span>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-img-placeholder">
+          <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+            <path d="M60 10C32.4 10 10 32.4 10 60s22.4 50 50 50 50-22.4 50-50S87.6 10 60 10z" fill="#D4AC0D"/>
+            <path d="M60 30c-8.3 0-15 6.7-15 15s6.7 15 15 15 15-6.7 15-15-6.7-15-15-15z" fill="#fff"/>
+            <path d="M30 85c5-15 25-25 30-25s25 10 30 25" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="about-badge">
+          <strong>12+</strong>
+          <span>Years Serving Tirupati</span>
+        </div>
+      </div>
+      <div>
+        <p class="section-label reveal">Our Story</p>
+        <h2 class="section-title reveal reveal-delay-1">Food That <em>Carries</em> a Legacy</h2>
+        <div class="divider reveal reveal-delay-1"></div>
+        <p class="section-sub reveal reveal-delay-2">Founded in 2018 by the Reddy family, Spice & Stone began as a small tiffin centre near the temple town's bustling market. Today, it has grown into Tirupati's most beloved dining destination — without losing a single pinch of authenticity.</p>
+        <p class="section-sub reveal reveal-delay-2" style="margin-top: 1rem;">Every dish is prepared fresh each morning using ingredients sourced directly from local farmers and spice merchants. We don't believe in shortcuts — only in the slow, patient cooking that turns simple ingredients into something sacred.</p>
+        <div class="about-tag-line reveal reveal-delay-3">
+          <span class="tag">100% Vegetarian</span>
+          <span class="tag">Farm-to-Table</span>
+          <span class="tag">No Preservatives</span>
+          <span class="tag">Traditional Recipes</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="container">
+    <div class="menu-header reveal">
+      <p class="section-label">Our Menu</p>
+      <h2 class="section-title">A Feast for <em>Every Hour</em></h2>
+      <div class="divider"></div>
+      <p class="section-sub">From morning tiffins to evening thalis — we've got you covered, all day.</p>
+    </div>
+    <div class="menu-tabs reveal">
+      <button class="tab-btn active" data-cat="all">All Items</button>
+      <button class="tab-btn" data-cat="breakfast">Breakfast</button>
+      <button class="tab-btn" data-cat="mains">Mains</button>
+      <button class="tab-btn" data-cat="drinks">Drinks</button>
+      <button class="tab-btn" data-cat="desserts">Desserts</button>
+    </div>
+    <div class="menu-grid" id="menuGrid">
+      <!-- Cards injected by JS -->
+    </div>
+    <div class="menu-cta-wrap reveal">
+      <a href="#reserve" class="btn-primary">Reserve Your Table →</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="container" style="margin-bottom:2rem;">
+    <p class="section-label reveal" style="color:var(--gold);">Our Ambience</p>
+    <h2 class="section-title reveal reveal-delay-1" style="color:var(--white);">Taste the <em>Atmosphere</em></h2>
+  </div>
+  <div class="gallery-track">
+    <div class="gallery-item reveal"><div class="gallery-bg"></div><span>🫕</span><div class="gallery-label">Stone-ground Sambar</div></div>
+    <div class="gallery-item reveal reveal-delay-1"><div class="gallery-bg"></div><span>🥘</span><div class="gallery-label">Andhra Kura</div></div>
+    <div class="gallery-item reveal reveal-delay-2"><div class="gallery-bg"></div><span>🫓</span><div class="gallery-label">Crispy Pesarattu</div></div>
+    <div class="gallery-item reveal reveal-delay-1"><div class="gallery-bg"></div><span>☕</span><div class="gallery-label">Degree Coffee</div></div>
+    <div class="gallery-item reveal reveal-delay-2"><div class="gallery-bg"></div><span>🍛</span><div class="gallery-label">Pulihora Thali</div></div>
+    <div class="gallery-item reveal reveal-delay-3"><div class="gallery-bg"></div><span>🍮</span><div class="gallery-label">Payasam</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="reviews">
+  <div class="container">
+    <div class="testimonials-header reveal">
+      <p class="section-label">Guest Reviews</p>
+      <h2 class="section-title">What Our <em>Guests</em> Say</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"The ghee roast dosa here is unlike anything else in Tirupati. Crispy, buttery, perfectly golden. I drive 45 minutes just for this."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">RK</div>
+          <div>
+            <div class="reviewer-name">Ravi Kumar</div>
+            <div class="reviewer-loc">Tirupati · Google Review</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal reveal-delay-1">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Visited after darshan at the temple. The full thali was a revelation — so many curries, fresh rasam, and the best curd rice I've ever had."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">LP</div>
+          <div>
+            <div class="reviewer-name">Lakshmi Prasad</div>
+            <div class="reviewer-loc">Chennai · Zomato Review</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal reveal-delay-2">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Every single time I visit Tirupati, this is non-negotiable on the itinerary. The filter coffee alone is worth the trip."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">SN</div>
+          <div>
+            <div class="reviewer-name">Sreedhar Naidu</div>
+            <div class="reviewer-loc">Hyderabad · Google Review</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section class="reservation" id="reserve">
+  <div class="reservation-inner">
+    <div class="reservation-info reveal">
+      <p class="section-label">Reserve a Table</p>
+      <h2 class="section-title">Come, Sit, <em>Savour</em></h2>
+      <div class="divider"></div>
+      <p class="section-sub">Walk-ins welcome, but reservations are recommended for groups of 4 or more. We'd love to make your visit memorable.</p>
+      <div class="info-items">
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div>
+            <div class="info-title">Address</div>
+            <div class="info-val">14, Brahmotsavam Road, Tirumala Bypass,<br>Tirupati – 517501, Andhra Pradesh</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🕐</div>
+          <div>
+            <div class="info-title">Hours</div>
+            <div class="info-val">Mon – Sun: 6:30 AM – 10:30 PM<br>Breakfast served until 11:30 AM</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div>
+            <div class="info-title">Phone / WhatsApp</div>
+            <div class="info-val">+91 98765 43210</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">✉️</div>
+          <div>
+            <div class="info-title">Email</div>
+            <div class="info-val">hello@spiceandstone.in</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reservation-form reveal reveal-delay-1">
+      <p class="form-title">Book Your Table</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">First Name</label>
+          <input type="text" id="fname" placeholder="Ravi">
+        </div>
+        <div class="form-group">
+          <label for="lname">Last Name</label>
+          <input type="text" id="lname" placeholder="Reddy">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="ravi@example.com">
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone / WhatsApp</label>
+        <input type="tel" id="phone" placeholder="+91 98765 43210">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="date">Date</label>
+          <input type="date" id="date">
+        </div>
+        <div class="form-group">
+          <label for="time">Preferred Time</label>
+          <select id="time">
+            <option value="">Select time</option>
+            <option>6:30 AM – 8:00 AM (Breakfast)</option>
+            <option>8:00 AM – 11:30 AM (Tiffins)</option>
+            <option>12:00 PM – 2:30 PM (Lunch Thali)</option>
+            <option>4:00 PM – 6:00 PM (Snacks & Coffee)</option>
+            <option>7:00 PM – 10:30 PM (Dinner)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="guests">Number of Guests</label>
+        <select id="guests">
+          <option>1 – 2 guests</option>
+          <option>3 – 4 guests</option>
+          <option>5 – 6 guests</option>
+          <option>7 – 10 guests</option>
+          <option>10+ guests (call us)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="notes">Special Requests</label>
+        <textarea id="notes" placeholder="Dietary requirements, special occasions, accessibility needs…"></textarea>
+      </div>
+      <button class="submit-btn" onclick="handleReservation()">Confirm Reservation</button>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="map-section" id="contact">
+  <div class="map-wrapper">
+    <div class="map-placeholder">
+      <div class="map-pin" style="position:relative;"></div>
+      <div class="map-label">Spice & Stone Restaurant</div>
+      <div class="map-sub">14, Brahmotsavam Road, Tirupati – 517501</div>
+    </div>
+    <a href="https://maps.google.com/?q=Tirupati+Andhra+Pradesh" target="_blank" class="google-maps-link">Open in Google Maps →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">Spice <span style="color:#fff">&</span> Stone</a>
+      <p class="footer-desc">Authentic South Indian cuisine served with love in the heart of Tirupati. Every meal is a prayer, every bite a blessing.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn">f</a>
+        <a href="#" class="social-btn">in</a>
+        <a href="#" class="social-btn">ig</a>
+        <a href="#" class="social-btn">yt</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#reserve">Reservations</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Visit Us</h4>
+      <ul>
+        <li><a href="#">14, Brahmotsavam Road</a></li>
+        <li><a href="#">Tirupati – 517501</a></li>
+        <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+        <li><a href="mailto:hello@spiceandstone.in">hello@spiceandstone.in</a></li>
+        <li><a href="#">Mon–Sun: 6:30 AM – 10:30 PM</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Spice & Stone. All rights reserved.</span>
+    <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/919876543210" class="whatsapp-float" target="_blank" title="Chat with us on WhatsApp">
+  💬
+</a>
+
+<script>
+  const menuItems = [
+    { cat: 'breakfast', name: 'Ghee Roast Dosa', desc: 'Thin, crispy crepe with generous ghee, served with coconut chutney and sambar.', price: '₹120', badge: 'badge-chef', badgeText: "Chef's Pick", emoji: '🥞' },
+    { cat: 'breakfast', name: 'Idli Sambar', desc: 'Soft steamed rice cakes with our signature slow-cooked sambar and three chutneys.', price: '₹90', badge: 'badge-veg', badgeText: 'Veg', emoji: '🍚' },
+    { cat: 'breakfast', name: 'Pesarattu', desc: 'Andhra-style green moong crepe, crispy on edges, paired with ginger chutney.', price: '₹110', badge: 'badge-veg', badgeText: 'Veg', emoji: '🫓' },
+    { cat: 'mains', name: 'Andhra Thali', desc: 'Full vegetarian thali: rice, 4 curries, rasam, papad, pickle, and payasam.', price: '₹280', badge: 'badge-chef', badgeText: 'Best Seller', emoji: '🍛' },
+    { cat: 'mains', name: 'Pulihora', desc: 'Tangy tamarind rice tempered with mustard, curry leaves, and crunchy peanuts.', price: '₹130', badge: 'badge-veg', badgeText: 'Veg', emoji: '🍋' },
+    { cat: 'mains', name: 'Gutti Vankaya', desc: 'Baby brinjal stuffed with roasted peanut-spice masala, cooked in sesame oil.', price: '₹180', badge: 'badge-spicy', badgeText: 'Spicy', emoji: '🍆' },
+    { cat: 'drinks', name: 'Filter Coffee', desc: 'Traditional degree coffee — dark chicory blend, foamed to perfection in a davara.', price: '₹60', badge: 'badge-chef', badgeText: "Chef's Pick", emoji: '☕' },
+    { cat: 'drinks', name: 'Majjiga Chaaru', desc: 'Buttermilk spiced with ginger, green chilli, curry leaves, and cumin.', price: '₹50', badge: 'badge-veg', badgeText: 'Veg', emoji: '🥛' },
+    { cat: 'desserts', name: 'Pala Payasam', desc: 'Milk-reduced creamy kheer with basmati, cardamom, saffron, and cashews.', price: '₹95', badge: 'badge-veg', badgeText: 'Veg', emoji: '🍮' },
+  ];
+
+  function renderMenu(cat) {
+    const grid = document.getElementById('menuGrid');
+    const items = cat === 'all' ? menuItems : menuItems.filter(i => i.cat === cat);
+    grid.innerHTML = items.map(item => `
+      <div class="menu-card">
+        <div class="menu-card-img">
+          <span class="food-emoji">${item.emoji}</span>
+          <span class="menu-badge ${item.badge}">${item.badgeText}</span>
+        </div>
+        <div class="menu-card-body">
+          <h3>${item.name}</h3>
+          <p>${item.desc}</p>
+          <div class="menu-card-footer">
+            <div class="price">${item.price} <span>per serving</span></div>
+            <button class="order-btn">Add to Order</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+  renderMenu('all');
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderMenu(btn.dataset.cat);
+    });
+  });
+
+  // Nav toggle
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      navLinks.classList.remove('open');
+    });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Set min date for booking
+  document.getElementById('date').min = new Date().toISOString().split('T')[0];
+
+  function handleReservation() {
+    const name = document.getElementById('fname').value;
+    const email = document.getElementById('email').value;
+    if (!name || !email) {
+      alert('Please fill in at least your name and email to proceed.');
+      return;
+    }
+    alert(`Thank you, ${name}! Your reservation request has been received. We'll confirm via email at ${email} within 30 minutes.`);
+  }
+</script>
+</body>
+</html>
